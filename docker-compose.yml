@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  training:
+    build:
+      context: ./train
+      dockerfile: Dockerfile
+    volumes:
+      - ./model:/app/model
+
+  api:
+    build:
+      context: ./predict
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./model:/app/model
+    depends_on:
+      - training
+
